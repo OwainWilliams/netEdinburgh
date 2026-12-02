@@ -5,7 +5,7 @@
 
 [[redirects]]
   from = "/meetup"
-  to = "https://www.meetup.com/"
+  to = "https://www.meetup.com/dotnetedinburgh/"
   status = 302
 
 [[headers]]
