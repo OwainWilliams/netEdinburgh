@@ -8,27 +8,49 @@
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-  <header><strong>.Net Edinburgh</strong><a href="/meetup">Join on Meetup</a></header>
-  <main>
-    <section class="hero">
-      <h1>.NET developers, together in Edinburgh</h1>
-      <p>Talks, workshops and pizza for anyone who builds with .NET, from beginners to veterans.</p>
+  <div class="hero">
+    <div class="wrap">
+      <nav>
+        <a class="logo" href="/">.Net Edinburgh</a>
+        <div><a href="#events">Events</a><a href="#about">About</a><a href="#contact">Contact</a></div>
+      </nav>
+      <h1>.NET developers, together in Edinburgh.</h1>
+      <p>Talks, workshops and good company for anyone who builds with .NET, from first-timers to seasoned pros.</p>
+      <a class="btn btn-light" href="/meetup">Join on Meetup</a>
+      <a class="btn btn-ghost" href="#events">See upcoming events</a>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <section id="events">
+      <h2>Upcoming events</h2>
+      <div id="events-list" class="cards"><p class="muted">Loading events…</p></div>
     </section>
 
-    <h2>Next event</h2>
-    <p>Details coming soon. Join the group to hear first.</p>
+    <section id="about">
+      <h2>About us</h2>
+      <div class="about">
+        <div class="card"><h3>🎤 Talks</h3><p>Practical sessions from local and visiting speakers on C#, ASP.NET, Azure and more.</p></div>
+        <div class="card"><h3>🤝 Community</h3><p>Meet other developers, share what you're building and learn from each other.</p></div>
+        <div class="card"><h3>🌱 All levels</h3><p>No gatekeeping. Whether you're new to .NET or years in, you're welcome.</p></div>
+      </div>
+    </section>
 
-    <h2>Get in touch</h2>
-    <p>Want to speak, sponsor or host? Send us a message.</p>
-    <form name="contact" method="POST" action="/thank-you" data-netlify="true" netlify-honeypot="bot-field">
-      <input type="hidden" name="subject" value="New message from %{siteName}">
-      <p class="hidden"><label>Don't fill this out: <input name="bot-field"></label></p>
-      <label>Name <input type="text" name="name" required></label>
-      <label>Email <input type="email" name="email" required></label>
-      <label>Message <textarea name="message" rows="5" required></textarea></label>
-      <button type="submit">Send</button>
-    </form>
+    <section id="contact">
+      <h2>Get in touch</h2>
+      <p class="muted">Want to speak, sponsor or host an event? Send us a message.</p>
+      <form name="contact" method="POST" action="/thank-you" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="subject" value="New message from %{siteName}">
+        <p class="hidden"><label>Don't fill this out: <input name="bot-field"></label></p>
+        <label>Name <input type="text" name="name" required></label>
+        <label>Email <input type="email" name="email" required></label>
+        <label>Message <textarea name="message" rows="5" required></textarea></label>
+        <button class="btn btn-primary" type="submit">Send message</button>
+      </form>
+    </section>
   </main>
-  <footer><small>&copy; .Net Edinburgh</small></footer>
+
+  <footer><div class="wrap">&copy; .Net Edinburgh · <a href="/meetup">Meetup</a></div></footer>
+  <script src="/events.js"></script>
 </body>
 </html>
