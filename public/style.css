@@ -37,6 +37,7 @@ h2{font-size:1.9rem;letter-spacing:-.02em;margin:0 0 1.25rem}
 .event h3{margin:0;font-size:1.15rem;line-height:1.3}
 .event .where{color:var(--muted);font-size:.95rem}
 .muted{color:var(--muted)}
+.cards>p{grid-column:1/-1;margin:0}
 
 .about{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr))}
 .about h3{margin:.25rem 0 .4rem}
