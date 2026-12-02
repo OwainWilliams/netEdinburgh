@@ -27,3 +27,21 @@ fetch("/api/events")
   .catch(() => {
     list.innerHTML = `<p class="muted">Couldn't load events right now. ${meetup}.</p>`
   })
+
+// Latest .NET Blog posts (public/blog.json is generated at build time)
+const blog = document.getElementById("blog-list")
+fetch("/blog.json")
+  .then((r) => (r.ok ? r.json() : Promise.reject()))
+  .then((posts) => {
+    if (!posts.length) throw new Error("empty")
+    blog.replaceChildren()
+    for (const p of posts) {
+      const a = el("a", "card event")
+      a.href = p.url
+      a.append(el("span", "when", p.date), el("h3", "", p.title))
+      blog.append(a)
+    }
+  })
+  .catch(() => {
+    blog.innerHTML = '<p class="muted">Read the <a href="https://devblogs.microsoft.com/dotnet/">.NET Blog</a>.</p>'
+  })
