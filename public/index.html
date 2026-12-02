@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>.Net Edinburgh</title>
+  <meta name="description" content="A friendly community meetup for .NET developers in Edinburgh.">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header><strong>.Net Edinburgh</strong><a href="/meetup">Join on Meetup</a></header>
+  <main>
+    <section class="hero">
+      <h1>.NET developers, together in Edinburgh</h1>
+      <p>Talks, workshops and pizza for anyone who builds with .NET, from beginners to veterans.</p>
+    </section>
+
+    <h2>Next event</h2>
+    <p>Details coming soon. Join the group to hear first.</p>
+
+    <h2>Get in touch</h2>
+    <p>Want to speak, sponsor or host? Send us a message.</p>
+    <form name="contact" method="POST" action="/thank-you" data-netlify="true" netlify-honeypot="bot-field">
+      <input type="hidden" name="subject" value="New message from %{siteName}">
+      <p class="hidden"><label>Don't fill this out: <input name="bot-field"></label></p>
+      <label>Name <input type="text" name="name" required></label>
+      <label>Email <input type="email" name="email" required></label>
+      <label>Message <textarea name="message" rows="5" required></textarea></label>
+      <button type="submit">Send</button>
+    </form>
+  </main>
+  <footer><small>&copy; .Net Edinburgh</small></footer>
+</body>
+</html>
