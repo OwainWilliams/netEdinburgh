@@ -13,12 +13,12 @@ a{color:var(--accent)}
 
 nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem 1rem;padding:1.25rem 0}
 .logo{white-space:nowrap;font-weight:800;font-size:1.25rem;letter-spacing:-.02em;color:#fff;text-decoration:none}
-nav div{display:flex;gap:.25rem 1rem;flex-wrap:wrap}
-nav a:not(.logo){color:#fff;text-decoration:none;font-weight:500;opacity:.9}
-nav a:not(.logo):hover{opacity:1}
+nav div{display:flex;gap:.25rem;flex-wrap:wrap}
+nav a:not(.logo){color:#fff;text-decoration:none;font-weight:500;padding:.45rem .9rem;border-radius:999px;transition:background .2s,transform .2s}
+nav a:not(.logo):hover{background:rgba(255,255,255,.18);transform:translateY(-1px)}
 
-.hero{position:relative;overflow:hidden;background:linear-gradient(160deg,#1c1840 0%,#2b1773 30%,#512bd4 65%,#b07ad8 100%);color:#fff;padding-bottom:11rem}
-.hero .eyebrow{margin:3rem 0 0;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.85rem;color:#e6c8f5}
+.hero{position:relative;overflow:hidden;background:linear-gradient(160deg,#1c1840 0%,#2b1773 32%,#4a28c4 68%,#6d3fd6 100%);color:#fff;padding-bottom:11rem}
+.hero .eyebrow{margin:3rem 0 0;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.85rem;color:#e9d5f7}
 .hero .eyebrow+h1{margin-top:.5rem}
 .skyline{position:absolute;bottom:-1px;left:50%;transform:translateX(-50%);width:max(100%,900px);height:auto;fill:var(--bg);pointer-events:none}
 .skyline .hill{fill-opacity:.35}
@@ -72,3 +72,38 @@ footer{margin-top:4rem;padding:2rem 0;border-top:1px solid var(--line);color:var
 .hero.not-found .eyebrow{margin-top:2.5rem}
 select{font:inherit;padding:.75rem .9rem;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--fg)}
 .page{padding:4rem 0;text-align:center}
+
+/* ===== Softer shapes ===== */
+:root{--radius:28px;--shadow:0 1px 2px rgba(43,23,115,.06),0 8px 24px rgba(43,23,115,.08),0 24px 48px rgba(43,23,115,.06)}
+@media(prefers-color-scheme:dark){:root{--shadow:0 8px 28px rgba(0,0,0,.35)}}
+html,body{overflow-x:hidden}
+.card{border:0;border-radius:var(--radius);box-shadow:var(--shadow)}
+.event{transition:transform .25s,box-shadow .25s}
+.event:hover{transform:translateY(-6px)}
+.btn{box-shadow:0 6px 16px rgba(20,10,60,.25);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(20,10,60,.3)}
+input,textarea,select{border-radius:16px;border:1px solid #8a84a8}
+.cta{border-radius:36px}
+h2::after{width:3.5rem}
+
+/* Full-width tinted bands with wavy top and bottom edges */
+.band{position:relative;margin:4rem calc(50% - 50vw) 0;padding:7rem calc(50vw - 50%);background:color-mix(in srgb,var(--accent) 8%,var(--bg))}
+.band::before,.band::after{content:"";position:absolute;left:0;right:0;height:70px;background:var(--bg);-webkit-mask:var(--wave) center/100% 100% no-repeat;mask:var(--wave) center/100% 100% no-repeat}
+.band::before{top:-1px;--wave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 70' preserveAspectRatio='none'%3E%3Cpath d='M0,0H1200V28C1000,72 800,6 600,38C400,70 200,10 0,40Z'/%3E%3C/svg%3E")}
+.band::after{bottom:-1px;--wave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 70' preserveAspectRatio='none'%3E%3Cpath d='M0,70H1200V42C1000,-2 800,64 600,32C400,0 200,60 0,30Z'/%3E%3C/svg%3E")}
+.band .card{background:var(--card)}
+footer{margin-top:0;border:0}
+
+/* ===== Accessibility ===== */
+a:focus-visible,.btn:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.hero a:focus-visible{outline-color:#ffd166}
+.skip{position:absolute;left:-999px;top:.5rem;background:#fff;color:#2b1773;padding:.5rem 1rem;border-radius:999px;z-index:10}
+.skip:focus{left:.5rem}
+
+/* ===== Parallax on the home hero (Chromium/Safari 26+; static elsewhere; off for reduced motion) ===== */
+@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:scroll()){
+  .hero:not(.small):not(.not-found) :is(.eyebrow,h1,p,.btn){animation:pl-text linear both;animation-timeline:scroll(root);animation-range:0 520px}
+  .sky-far{animation:pl-far linear both;animation-timeline:scroll(root);animation-range:0 520px}
+  @keyframes pl-text{to{transform:translateY(110px);opacity:.15}}
+  @keyframes pl-far{to{transform:translateX(-50%) translateY(70px)}}
+}}

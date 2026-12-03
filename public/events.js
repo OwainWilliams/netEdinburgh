@@ -20,7 +20,7 @@ fetch("/api/events")
       const a = el("a", "card event")
       a.href = ev.url
       a.append(el("span", "when", ev.when), el("h3", "", ev.title))
-      if (ev.location) a.append(el("span", "where", "📍 " + ev.location))
+      if (ev.location) a.append(el("span", "where", ev.location))
       list.append(a)
     }
   })
