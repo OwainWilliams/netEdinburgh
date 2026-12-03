@@ -17,10 +17,11 @@ nav div{display:flex;gap:.25rem 1rem;flex-wrap:wrap}
 nav a:not(.logo){color:#fff;text-decoration:none;font-weight:500;opacity:.9}
 nav a:not(.logo):hover{opacity:1}
 
-.hero{position:relative;overflow:hidden;background:linear-gradient(160deg,#1c1840 0%,#2b1773 30%,#512bd4 65%,#b07ad8 100%);color:#fff;padding-bottom:9rem}
+.hero{position:relative;overflow:hidden;background:linear-gradient(160deg,#1c1840 0%,#2b1773 30%,#512bd4 65%,#b07ad8 100%);color:#fff;padding-bottom:11rem}
 .hero .eyebrow{margin:3rem 0 0;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.85rem;color:#e6c8f5}
 .hero .eyebrow+h1{margin-top:.5rem}
 .skyline{position:absolute;bottom:-1px;left:50%;transform:translateX(-50%);width:max(100%,900px);height:auto;fill:var(--bg);pointer-events:none}
+.skyline .hill{fill-opacity:.35}
 .hero h1{font-size:clamp(2.2rem,6vw,3.8rem);line-height:1.1;letter-spacing:-.03em;margin:3rem 0 1rem;max-width:40rem}
 .hero p{font-size:1.25rem;max-width:36rem;opacity:.92;margin:0 0 2rem}
 
