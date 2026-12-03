@@ -11,23 +11,30 @@ body{margin:0;font:1.05rem/1.65 system-ui,-apple-system,"Segoe UI",sans-serif;ba
 a{color:var(--accent)}
 .wrap{max-width:60rem;margin:0 auto;padding:0 1.25rem}
 
-nav{display:flex;justify-content:space-between;align-items:center;padding:1.25rem 0}
-.logo{font-weight:800;font-size:1.25rem;letter-spacing:-.02em;color:#fff;text-decoration:none}
-nav a:not(.logo){color:#fff;text-decoration:none;margin-left:1.25rem;font-weight:500;opacity:.9}
+nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem 1rem;padding:1.25rem 0}
+.logo{white-space:nowrap;font-weight:800;font-size:1.25rem;letter-spacing:-.02em;color:#fff;text-decoration:none}
+nav div{display:flex;gap:.25rem 1rem;flex-wrap:wrap}
+nav a:not(.logo){color:#fff;text-decoration:none;font-weight:500;opacity:.9}
 nav a:not(.logo):hover{opacity:1}
 
-.hero{background:linear-gradient(135deg,#2b1773 0%,var(--accent) 55%,var(--accent-2) 100%);color:#fff;padding-bottom:5rem}
+.hero{position:relative;overflow:hidden;background:linear-gradient(160deg,#1c1840 0%,#2b1773 30%,#512bd4 65%,#b07ad8 100%);color:#fff;padding-bottom:9rem}
+.hero .eyebrow{margin:3rem 0 0;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.85rem;color:#e6c8f5}
+.hero .eyebrow+h1{margin-top:.5rem}
+.skyline{position:absolute;bottom:-1px;left:50%;transform:translateX(-50%);width:max(100%,900px);height:auto;fill:var(--bg);pointer-events:none}
 .hero h1{font-size:clamp(2.2rem,6vw,3.8rem);line-height:1.1;letter-spacing:-.03em;margin:3rem 0 1rem;max-width:40rem}
 .hero p{font-size:1.25rem;max-width:36rem;opacity:.92;margin:0 0 2rem}
 
 .btn{display:inline-block;padding:.8rem 1.5rem;border-radius:999px;font:inherit;font-weight:600;text-decoration:none;border:0;cursor:pointer}
 .btn-light{background:#fff;color:#2b1773}
-.btn-ghost{border:2px solid rgba(255,255,255,.6);color:#fff;margin-left:.5rem}
+.btn-ghost{border:2px solid rgba(255,255,255,.6);color:#fff}
+.hero .btn{margin:0 .5rem .75rem 0}
 .btn-primary{background:var(--accent);color:#fff}
 @media(prefers-color-scheme:dark){.btn-primary{color:#110e1f}}
 
 section{padding:3.5rem 0 0}
 h2{font-size:1.9rem;letter-spacing:-.02em;margin:0 0 1.25rem}
+h2::after{content:"";display:block;width:2.5rem;height:4px;border-radius:2px;margin-top:.5rem;background:linear-gradient(90deg,var(--accent),#c06bc8)}
+.cta h2::after{display:none}
 
 .cards{display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(17rem,1fr))}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.25rem;box-shadow:0 2px 10px rgba(81,43,212,.06)}
