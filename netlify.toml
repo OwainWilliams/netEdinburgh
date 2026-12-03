@@ -2,7 +2,7 @@
 
 [build]
   publish = "public"
-  command = "node scripts/fetch-blog.mjs"
+  command = "node scripts/fetch-blog.mjs && sed -i \"s|__SITE_URL__|$URL|g\" public/index.html"
 
 [[redirects]]
   from = "/meetup"
