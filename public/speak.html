@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Call for speakers | .Net Edinburgh</title>
+  <meta name="description" content="Speak at .Net Edinburgh. We welcome talks and workshops on C#, ASP.NET, Azure and everything .NET, from first-time speakers to experienced ones.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="hero small">
+    <div class="wrap">
+      <nav>
+        <a class="logo" href="/">.Net Edinburgh</a>
+        <div><a href="/">Home</a><a href="/speak">Speak</a><a href="/host">Host</a></div>
+      </nav>
+      <h1>Call for speakers</h1>
+      <p>Got something to share about .NET? We would love to hear from you, whether it is your first talk or your fiftieth.</p>
+    </div>
+  </div>
+  <main class="wrap">
+    <section>
+      <div class="about">
+        <div class="card"><h3>🎤 Any level</h3><p>First-time speakers are very welcome. We will help you shape your talk.</p></div>
+        <div class="card"><h3>⏱️ Flexible formats</h3><p>Lightning talks, full talks or hands-on workshops.</p></div>
+        <div class="card"><h3>🍕 Friendly crowd</h3><p>A supportive audience of developers who love to learn.</p></div>
+      </div>
+    </section>
+    <section>
+      <h2>Propose a talk</h2>
+      <form name="speaker" method="POST" action="/thank-you" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="subject" value="New speaker proposal on %{siteName}">
+        <p class="hidden"><label>Don't fill this out: <input name="bot-field"></label></p>
+        <label>Name <input type="text" name="name" required></label>
+        <label>Email <input type="email" name="email" required></label>
+        <label>Talk title <input type="text" name="talk_title" required></label>
+        <label>Short abstract <textarea name="abstract" rows="5" required></textarea></label>
+        <label>Audience level
+          <select name="level"><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select>
+        </label>
+        <label>Format
+          <select name="format"><option>Lightning talk (10 mins)</option><option>Talk (30-45 mins)</option><option>Workshop</option></select>
+        </label>
+        <label>Link to your blog, socials or past talks (optional) <input type="url" name="link"></label>
+        <button class="btn btn-primary" type="submit">Submit proposal</button>
+      </form>
+    </section>
+  </main>
+  <footer><div class="wrap">&copy; .Net Edinburgh · Made in Scotland · <a href="/meetup">Meetup</a></div></footer>
+</body>
+</html>

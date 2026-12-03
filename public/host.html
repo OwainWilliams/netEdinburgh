@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Host an event | .Net Edinburgh</title>
+  <meta name="description" content="Offer a venue to .Net Edinburgh. We are looking for companies and spaces in Edinburgh to host our meetups, with room for talks, seating and a bit of pizza.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="hero small">
+    <div class="wrap">
+      <nav>
+        <a class="logo" href="/">.Net Edinburgh</a>
+        <div><a href="/">Home</a><a href="/speak">Speak</a><a href="/host">Host</a></div>
+      </nav>
+      <h1>Host an event</h1>
+      <p>We are looking for venues and companies in Edinburgh to host our meetups. Show off your space and meet the local .NET community.</p>
+    </div>
+  </div>
+  <main class="wrap">
+    <section>
+      <div class="about">
+        <div class="card"><h3>🏢 What we need</h3><p>A room for around 30-80 people with seating, a screen or projector and Wi-Fi.</p></div>
+        <div class="card"><h3>📅 When</h3><p>Usually one evening a month, from about 6pm. We handle the programme.</p></div>
+        <div class="card"><h3>🌟 What you get</h3><p>Meet local developers, promote your team and your hiring, and get your name on the event.</p></div>
+      </div>
+    </section>
+    <section>
+      <h2>Offer a venue</h2>
+      <form name="host" method="POST" action="/thank-you" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="subject" value="New venue offer on %{siteName}">
+        <p class="hidden"><label>Don't fill this out: <input name="bot-field"></label></p>
+        <label>Your name <input type="text" name="name" required></label>
+        <label>Email <input type="email" name="email" required></label>
+        <label>Company or venue <input type="text" name="organisation" required></label>
+        <label>Approximate capacity <input type="number" name="capacity" min="1"></label>
+        <label>Facilities (screen, Wi-Fi, food and drink, step-free access) <textarea name="facilities" rows="3"></textarea></label>
+        <label>Anything else we should know <textarea name="message" rows="4"></textarea></label>
+        <button class="btn btn-primary" type="submit">Offer venue</button>
+      </form>
+    </section>
+  </main>
+  <footer><div class="wrap">&copy; .Net Edinburgh · Made in Scotland · <a href="/meetup">Meetup</a></div></footer>
+</body>
+</html>
